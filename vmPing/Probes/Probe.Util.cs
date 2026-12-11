@@ -152,7 +152,7 @@ namespace vmPing.Probes
             {
                 if (!token.IsCancellationRequested)
                 {
-                    AddHistory($"{Environment.NewLine}Unable to resolve hostname");
+                    AddHistory($"{Environment.NewLine}无法解析主机名");
                 }
                 return true;
             }
@@ -184,7 +184,7 @@ namespace vmPing.Probes
             catch (Exception ex)
             {
                 ApplicationOptions.IsLogOutputEnabled = false;
-                ShowError($"Failed writing to log file. Logging has been disabled. Error: {ex.Message}");
+                ShowError($"写入日志文件失败。日志记录已禁用。错误：{ex.Message}");
             }
         }
 
@@ -203,7 +203,7 @@ namespace vmPing.Probes
             catch (Exception ex)
             {
                 ApplicationOptions.IsLogStatusChangesEnabled = false;
-                ShowError($"Failed writing to log file. Logging has been disabled. Error: {ex.Message}");
+                ShowError($"写入日志文件失败。日志记录已禁用。错误：{ex.Message}");
             }
         }
 
@@ -282,7 +282,7 @@ namespace vmPing.Probes
             }
             catch (Exception ex)
             {
-                ShowError($"Failed to play audio file. Audio alerts have been disabled. Error: {ex.Message}");
+                ShowError($"播放音频文件失败。音频提醒已禁用。错误：{ex.Message}");
                 return false;
             }
         }

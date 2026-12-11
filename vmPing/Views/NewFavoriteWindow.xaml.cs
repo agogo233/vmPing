@@ -33,9 +33,9 @@ namespace vmPing.Views
             MyGroup.ItemsSource = favorites.Select(f => f.Group).Where(g => g.Length > 0).Distinct().ToList();
             MyGroup.Text = favorites.FirstOrDefault(f => f.Title == title)?.Group ?? string.Empty;
 
-            string probes = _hostList.Count == 1 ? "1 probe" : $"{_hostList.Count} probes";
-            string columns = columnCount == 1 ? "1 column" : $"{columnCount} columns";
-            Summary.Text = $"Your {probes} will be saved in {columns}.";
+            string probes = _hostList.Count == 1 ? "1 个探针" : $"{_hostList.Count} 个探针";
+            string columns = columnCount == 1 ? "1 列" : $"{columnCount} 列";
+            Summary.Text = $"你的{probes}将保存为{columns}。";
 
             // Set initial focus to the title.
             Loaded += (sender, e) => MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
@@ -54,7 +54,7 @@ namespace vmPing.Views
             }
             if (_hostList.Count == 0)
             {
-                ShowError("There are no hosts to save. Enter at least one host first.");
+                ShowError("没有可保存的主机。请先输入至少一个主机。");
                 return;
             }
 

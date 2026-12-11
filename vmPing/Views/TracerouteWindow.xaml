@@ -4,7 +4,7 @@
         xmlns:local="clr-namespace:vmPing.Views"
         xmlns:converters="clr-namespace:vmPing.Converters"
         UseLayoutRounding="True"
-        Title="Traceroute"
+        Title="路由追踪"
         Height="460"
         Width="520"
         MinHeight="300"
@@ -14,7 +14,7 @@
 
     <Window.Resources>
         <!-- Value converters -->
-        <converters:BoolToStringConverter x:Key="BoolToStringConverter" FalseValue="Trace" TrueValue="Stop"/>
+        <converters:BoolToStringConverter x:Key="BoolToStringConverter" FalseValue="追踪" TrueValue="停止"/>
         <converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
 
         <!-- Hostname textbox -->
@@ -32,7 +32,7 @@
         <TextBlock DockPanel.Dock="Top"
                    Style="{StaticResource ResourceKey=OptionHeaderTextStyle}"
                    Margin="0,5,0,10"
-                   Text="Trace route to destination"/>
+                   Text="追踪到目标的路由"/>
         <Grid DockPanel.Dock="Top">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -48,7 +48,7 @@
                      Style="{StaticResource HostnameTextBoxStyle}"
                      IsEnabled="{Binding IsActive, Converter={StaticResource InverseBooleanConverter}}"/>
             <!-- Placeholder, shown in the empty hostname box while it has focus -->
-            <TextBlock Text="Enter target address"
+            <TextBlock Text="输入目标地址"
                        FontSize="12"
                        FontWeight="SemiBold"
                        FontFamily="Segoe UI"
@@ -83,7 +83,7 @@
                     Padding="0,6"
                     Margin="10,0,0,0"
                     Width="100"
-                    Content="Trace"
+                    Content="追踪"
                     Foreground="{DynamicResource Theme.Text}"
                     FocusVisualStyle="{StaticResource FocusVisual}"
                     Background="{DynamicResource Theme.Control.Background}">
@@ -186,7 +186,7 @@
             <DataGrid.Columns>
 
                 <!-- Hop ID -->
-                <DataGridTextColumn Binding="{Binding HopId}" Header="Hop" Width="50" MinWidth="40">
+                <DataGridTextColumn Binding="{Binding HopId}" Header="跳" Width="50" MinWidth="40">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="DataGridCell">
                             <Setter Property="FontWeight"  Value="Regular"/>
@@ -204,7 +204,7 @@
                 </DataGridTextColumn>
 
                 <!-- IP address -->
-                <DataGridTextColumn Binding="{Binding HostAddress}" Header="IP address" Width="Auto" MinWidth="100">
+                <DataGridTextColumn Binding="{Binding HostAddress}" Header="IP 地址" Width="Auto" MinWidth="100">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="{x:Type TextBlock}">
                             <Setter Property="Padding" Value="5,1,35,1"/>

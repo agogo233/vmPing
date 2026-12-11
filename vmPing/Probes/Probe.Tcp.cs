@@ -23,7 +23,7 @@ namespace vmPing.Probes
             if (!(int.TryParse(port, out portnumber) && portnumber >= 1 && portnumber <= 65535))
             {
                 // Error.
-                AddHistory("Invalid port number.");
+                AddHistory("端口号无效。");
 
                 StopProbe(ProbeStatus.Error);
                 return;

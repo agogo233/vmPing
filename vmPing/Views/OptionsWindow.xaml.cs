@@ -42,7 +42,7 @@ namespace vmPing.Views
         }
 
         // Startup options only matter when vmPing starts, which needs them saved.
-        // So changing any of them checks "Keep these settings next time vmPing starts".
+        // So changing any of them checks "下次启动 vmPing 时保留这些设置".
         private void WatchStartupOptions()
         {
             UIElement startupOptions = (UIElement)StartupTab.Content;
@@ -66,7 +66,7 @@ namespace vmPing.Views
             DialogWindow errorWindow;
             if (isWarning)
             {
-                errorWindow = DialogWindow.WarningWindow(message, "Save");
+                errorWindow = DialogWindow.WarningWindow(message, "保存");
             }
             else
             {
@@ -352,17 +352,17 @@ namespace vmPing.Views
             if (!int.TryParse(PingInterval.Text, out int pingInterval) || pingInterval < 1
                 || (long)pingInterval * GetPingIntervalMultiplier() > MaxIntervalMilliseconds)
             {
-                ShowError("Please enter a ping interval between 1 second and 24 hours.", GeneralTab, PingInterval);
+                ShowError("请输入 1 秒到 24 小时之间的 Ping 间隔。", GeneralTab, PingInterval);
                 return false;
             }
             if (!IsInRange(PingTimeout.Text, 1, 60))
             {
-                ShowError("Please enter a ping timeout between 1 and 60 seconds.", GeneralTab, PingTimeout);
+                ShowError("请输入 1 到 60 秒之间的 Ping 超时。", GeneralTab, PingTimeout);
                 return false;
             }
             if (!IsInRange(AlertThreshold.Text, 1, 60))
             {
-                ShowError("Please enter a number of missed replies between 1 and 60.", GeneralTab, AlertThreshold);
+                ShowError("请输入 1 到 60 之间的未响应次数。", GeneralTab, AlertThreshold);
                 return false;
             }
 
@@ -371,12 +371,12 @@ namespace vmPing.Views
             {
                 if (!IsInRange(HighLatencyMilliseconds.Text, 1, 60000))
                 {
-                    ShowError("Please enter a high latency threshold between 1 and 60,000 milliseconds.", GeneralTab, HighLatencyMilliseconds);
+                    ShowError("请输入 1 到 60,000 毫秒之间的高延迟阈值。", GeneralTab, HighLatencyMilliseconds);
                     return false;
                 }
                 if (!IsInRange(HighLatencyTriggerCount.Text, 1, 60))
                 {
-                    ShowError("Please enter a number of slow replies between 1 and 60.", GeneralTab, HighLatencyTriggerCount);
+                    ShowError("请输入 1 到 60 之间的缓慢响应次数。", GeneralTab, HighLatencyTriggerCount);
                     return false;
                 }
             }
@@ -411,12 +411,12 @@ namespace vmPing.Views
             {
                 if (!IsInRange(FixedWindowWidth.Text, 350, 9999))
                 {
-                    ShowError("Please enter a window width between 350 and 9999.", StartupTab, FixedWindowWidth);
+                    ShowError("请输入 350 到 9999 之间的窗口宽度。", StartupTab, FixedWindowWidth);
                     return false;
                 }
                 if (!IsInRange(FixedWindowHeight.Text, 200, 9999))
                 {
-                    ShowError("Please enter a window height between 200 and 9999.", StartupTab, FixedWindowHeight);
+                    ShowError("请输入 200 到 9999 之间的窗口高度。", StartupTab, FixedWindowHeight);
                     return false;
                 }
             }
@@ -425,12 +425,12 @@ namespace vmPing.Views
             {
                 if (!IsInRange(FixedWindowLeft.Text, -9999, 9999))
                 {
-                    ShowError("Please enter a window left position between -9999 and 9999.", StartupTab, FixedWindowLeft);
+                    ShowError("请输入 -9999 到 9999 之间的窗口左侧位置。", StartupTab, FixedWindowLeft);
                     return false;
                 }
                 if (!IsInRange(FixedWindowTop.Text, -9999, 9999))
                 {
-                    ShowError("Please enter a window top position between -9999 and 9999.", StartupTab, FixedWindowTop);
+                    ShowError("请输入 -9999 到 9999 之间的窗口顶部位置。", StartupTab, FixedWindowTop);
                     return false;
                 }
             }
@@ -443,12 +443,12 @@ namespace vmPing.Views
 
             if (!IsInRange(InitialProbeCount.Text, 1, 20))
             {
-                ShowError("Please enter an initial probe count between 1 and 20.", StartupTab, InitialProbeCount);
+                ShowError("请输入 1 到 20 之间的初始探针数。", StartupTab, InitialProbeCount);
                 return false;
             }
             if (!IsInRange(InitialColumnCount.Text, 1, 10))
             {
-                ShowError("Please enter an initial column count between 1 and 10.", StartupTab, InitialColumnCount);
+                ShowError("请输入 1 到 10 之间的初始列数。", StartupTab, InitialColumnCount);
                 return false;
             }
 
@@ -502,7 +502,7 @@ namespace vmPing.Views
                 && PopupsDisabledOption.IsChecked != true
                 && !IsInRange(AutoDismissInterval.Text, 1, 99))
             {
-                ShowError("Please enter a number of seconds between 1 and 99 for closing popups.", PopupAlertsTab, AutoDismissInterval);
+                ShowError("请输入关闭弹窗的秒数（1 到 99）。", PopupAlertsTab, AutoDismissInterval);
                 return false;
             }
 
@@ -535,17 +535,17 @@ namespace vmPing.Views
         {
             if (!IsInRange(TTL.Text, 1, 255))
             {
-                ShowError("Please enter a valid time to live (TTL) between 1 and 255.", AdvancedTab, TTL);
+                ShowError("请输入 1 到 255 之间的有效生存时间（TTL）。", AdvancedTab, TTL);
                 return false;
             }
             if (PacketSizeOption.IsChecked == true && !IsInRange(PacketSize.Text, 0, 65500))
             {
-                ShowError("Please enter a valid data size between 0 and 65,500.", AdvancedTab, PacketSize);
+                ShowError("请输入 0 到 65,500 之间的有效数据大小。", AdvancedTab, PacketSize);
                 return false;
             }
             if (UseCustomPacketOption.IsChecked == true && HasControlCharacters(PacketData.Text))
             {
-                ShowError("Custom packet data can't contain control characters, other than tabs and new lines.", AdvancedTab, PacketData);
+                ShowError("自定义包数据不能包含控制字符（制表符和换行除外）。", AdvancedTab, PacketData);
                 return false;
             }
 
@@ -594,27 +594,27 @@ namespace vmPing.Views
 
             if (SmtpServer.Text.Length == 0)
             {
-                ShowError("Please enter a valid SMTP server address.", EmailAlertsTab, SmtpServer);
+                ShowError("请输入有效的 SMTP 服务器地址。", EmailAlertsTab, SmtpServer);
                 return false;
             }
             if (!IsInRange(SmtpPort.Text, 1, 65535))
             {
-                ShowError("Please enter a valid port number for your SMTP server.", EmailAlertsTab, SmtpPort);
+                ShowError("请输入 SMTP 服务器的有效端口号。", EmailAlertsTab, SmtpPort);
                 return false;
             }
             if (EmailRecipientAddress.Text.Length == 0)
             {
-                ShowError("Please enter a valid recipient email address. This address will receive email alerts from vmPing.", EmailAlertsTab, EmailRecipientAddress);
+                ShowError("请输入有效的收件邮箱地址。该地址将接收来自 vmPing 的邮件提醒。", EmailAlertsTab, EmailRecipientAddress);
                 return false;
             }
             if (EmailFromAddress.Text.Length == 0)
             {
-                ShowError("Please enter a valid 'from' address. This address appears as the sender for any alerts that are sent.", EmailAlertsTab, EmailFromAddress);
+                ShowError("请输入有效的“发件”地址。该地址将作为所发提醒的发件人显示。", EmailAlertsTab, EmailFromAddress);
                 return false;
             }
             if (SmtpPassword.Password.Length > 0 && SmtpUsername.Text.Trim().Length == 0)
             {
-                ShowError("Please enter a username to go with the password.", EmailAlertsTab, SmtpUsername);
+                ShowError("请输入与密码配套的用户名。", EmailAlertsTab, SmtpUsername);
                 return false;
             }
 
@@ -642,12 +642,12 @@ namespace vmPing.Views
         {
             if (IsAudioDownAlertEnabled.IsChecked == true && !File.Exists(AudioDownFilePath.Text))
             {
-                ShowError("The specified path does not exist. Please enter a valid path.", AudioAlertTab, AudioDownFilePath);
+                ShowError("指定的路径不存在。请输入有效路径。", AudioAlertTab, AudioDownFilePath);
                 return false;
             }
             if (IsAudioUpAlertEnabled.IsChecked == true && !File.Exists(AudioUpFilePath.Text))
             {
-                ShowError("The specified path does not exist. Please enter a valid path.", AudioAlertTab, AudioUpFilePath);
+                ShowError("指定的路径不存在。请输入有效路径。", AudioAlertTab, AudioUpFilePath);
                 return false;
             }
 
@@ -680,14 +680,14 @@ namespace vmPing.Views
             string folder = LogFolder.Text.Trim();
             if (!Directory.Exists(folder))
             {
-                ShowError("The log folder does not exist. Please choose an existing folder.", LogOutputTab, LogFolder);
+                ShowError("日志文件夹不存在。请选择现有文件夹。", LogOutputTab, LogFolder);
                 return false;
             }
 
             // Check now that vmPing can write there, instead of failing later when the first line is logged.
             if (!CanWriteToFolder(folder, out string error))
             {
-                ShowError($"vmPing can't write to the log folder. {error}", LogOutputTab, LogFolder);
+                ShowError($"vmPing 无法写入日志文件夹。{error}", LogOutputTab, LogFolder);
                 return false;
             }
 
@@ -822,9 +822,9 @@ namespace vmPing.Views
                             {
                                 DialogWindow dialogWindow = new DialogWindow(
                                     DialogWindow.DialogIcon.Info,
-                                    "Email test",
-                                    "A test email was sent.",
-                                    "OK",
+                                    "邮件测试",
+                                    "测试邮件已发送。",
+                                    "确定",
                                     false)
                                 {
                                     Owner = this
@@ -840,18 +840,18 @@ namespace vmPing.Views
                         {
                             if (IsLoaded)
                             {
-                                ShowError($"Test failed: {ex.Message}", EmailAlertsTab, TestEmailButton);
+                                ShowError($"测试失败：{ex.Message}", EmailAlertsTab, TestEmailButton);
                             }
                         }));
                 }
             });
             TestEmailButton.IsEnabled = true;
-            TestEmailButton.Content = "Send test email";
+            TestEmailButton.Content = "发送测试邮件";
         }
 
         private void BrowseLogFolder_Click(object sender, RoutedEventArgs e)
         {
-            string folder = FolderPicker.Show(this, "Select a folder for the log files", LogFolder.Text.Trim());
+            string folder = FolderPicker.Show(this, "为日志文件选择文件夹", LogFolder.Text.Trim());
             if (folder != null)
             {
                 LogFolder.Text = folder;
@@ -863,7 +863,7 @@ namespace vmPing.Views
             string folder = LogFolder.Text.Trim();
             if (!Directory.Exists(folder))
             {
-                ShowError("The log folder does not exist. Please choose an existing folder.", LogOutputTab, LogFolder);
+                ShowError("日志文件夹不存在。请选择现有文件夹。", LogOutputTab, LogFolder);
                 return;
             }
 
@@ -884,7 +884,7 @@ namespace vmPing.Views
         {
             using (System.Windows.Forms.OpenFileDialog audiofileDialog = new System.Windows.Forms.OpenFileDialog())
             {
-                audiofileDialog.Title = "Select an audio file";
+                audiofileDialog.Title = "选择音频文件";
                 audiofileDialog.RestoreDirectory = true;
                 audiofileDialog.Multiselect = false;
                 audiofileDialog.Filter = "WAV files (*.wav)|*.wav|All files|*.*";
@@ -918,7 +918,7 @@ namespace vmPing.Views
             }
             catch
             {
-                ShowError("Unable to play audio file.", AudioAlertTab, AudioAlertTab);
+                ShowError("无法播放音频文件。", AudioAlertTab, AudioAlertTab);
             }
         }
 

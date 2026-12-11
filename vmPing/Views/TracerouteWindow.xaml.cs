@@ -46,7 +46,7 @@ namespace vmPing.Views
             if (_traceroute.IsActive)
             {
                 StopTrace();
-                TraceStatus.Text = "\u2022 Trace cancelled";
+                TraceStatus.Text = "• 追踪已取消";
                 Hostname.Focus();
                 return;
             }
@@ -60,7 +60,7 @@ namespace vmPing.Views
             TraceData.Columns[1].Width = new DataGridLength(100.0);
             TraceData.Columns[1].Width = new DataGridLength(1.0, DataGridLengthUnitType.Auto);
 
-            TraceStatus.Text = "Tracing route...";
+            TraceStatus.Text = "正在追踪路由...";
             TraceStatus.Visibility = Visibility.Visible;
             _traceroute.Hops.Clear();
             _traceroute.IsActive = true;
@@ -90,7 +90,7 @@ namespace vmPing.Views
                     {
                         if (!token.IsCancellationRequested)
                         {
-                            TraceStatus.Text = "\u2022 Invalid hostname";
+                            TraceStatus.Text = "• 无效主机名";
                         }
                         return;
                     }
@@ -124,7 +124,7 @@ namespace vmPing.Views
 
                         if (reply.Status == IPStatus.Success)
                         {
-                            TraceStatus.Text = "\u2605 Trace complete";
+                            TraceStatus.Text = "★ 追踪完成";
                             break;
                         }
 

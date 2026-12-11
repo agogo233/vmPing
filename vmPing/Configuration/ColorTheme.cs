@@ -9,7 +9,7 @@ namespace vmPing.Configuration
     // The built-in themes are created here and never saved. Custom themes are saved in the config file.
     public class ColorTheme : INotifyPropertyChanged
     {
-        public const string SystemName = "Use Windows setting";
+        public const string SystemName = "使用 Windows 设置";
         public const string LightName = "Light";
         public const string DarkName = "Dark";
 

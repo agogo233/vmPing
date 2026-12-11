@@ -125,7 +125,7 @@ namespace vmPing.Views
             }
         }
 
-        // Adds a copy of the shown theme, named "<name> copy", and selects it with its name ready to type over.
+        // Adds a copy of the shown theme, named "<name> 副本", and selects it with its name ready to type over.
         // Use Windows setting copies Light or Dark, whichever Windows is in.
         private void DuplicateTheme_Click(object sender, RoutedEventArgs e)
         {
@@ -144,7 +144,7 @@ namespace vmPing.Views
                 : _shownTheme.Name.Trim();
             ColorTheme copy = new ColorTheme
             {
-                Name = ColorTheme.GetUniqueName($"{baseName} copy", _themes),
+                Name = ColorTheme.GetUniqueName($"{baseName} 副本", _themes),
                 IsDark = isDark,
                 Colors = ThemeManager.GetProbeColors(_shownTheme).Clone()
             };
@@ -188,7 +188,7 @@ namespace vmPing.Views
             string filePath;
             using (System.Windows.Forms.OpenFileDialog importDialog = new System.Windows.Forms.OpenFileDialog())
             {
-                importDialog.Title = "Import theme";
+                importDialog.Title = "导入主题";
                 importDialog.RestoreDirectory = true;
                 importDialog.Filter = ThemeFileFilter;
                 if (importDialog.ShowDialog() != System.Windows.Forms.DialogResult.OK)
@@ -209,13 +209,13 @@ namespace vmPing.Views
             }
             catch (Exception ex)
             {
-                ShowError($"The theme couldn't be imported. {ex.Message}", null);
+                ShowError($"主题导入失败。{ex.Message}", null);
                 return;
             }
 
             if (theme == null)
             {
-                ShowError("This file isn't a vmPing theme.", null);
+                ShowError("此文件不是 vmPing 主题。", null);
                 return;
             }
 
@@ -237,13 +237,13 @@ namespace vmPing.Views
             string name = _shownTheme.Name?.Trim() ?? string.Empty;
             if (name.Length == 0)
             {
-                ShowError("Please enter a name for the theme.", ThemeName);
+                ShowError("请为主题输入名称。", ThemeName);
                 return;
             }
 
             using (System.Windows.Forms.SaveFileDialog exportDialog = new System.Windows.Forms.SaveFileDialog())
             {
-                exportDialog.Title = "Export theme";
+                exportDialog.Title = "导出主题";
                 exportDialog.RestoreDirectory = true;
                 exportDialog.OverwritePrompt = true;
                 exportDialog.AddExtension = true;
@@ -271,7 +271,7 @@ namespace vmPing.Views
                 }
                 catch (Exception ex)
                 {
-                    ShowError($"The theme couldn't be exported. {ex.Message}", null);
+                    ShowError($"主题导出失败。{ex.Message}", null);
                 }
             }
         }
@@ -310,15 +310,15 @@ namespace vmPing.Views
                 string problem = null;
                 if (name.Length == 0)
                 {
-                    problem = "Please enter a name for the theme.";
+                    problem = "请为主题输入名称。";
                 }
                 else if (ColorTheme.IsBuiltInName(name))
                 {
-                    problem = $"\"{name}\" is the name of a built-in theme. Please choose another name.";
+                    problem = $"“{name}”是内置主题的名称。请选择另一个名称。";
                 }
                 else if (_themes.Any(t => t != theme && !t.IsBuiltIn && string.Equals(t.Name?.Trim(), name, StringComparison.OrdinalIgnoreCase)))
                 {
-                    problem = $"There's already a theme named \"{name}\". Please choose another name.";
+                    problem = $"已有一个名为“{name}”的主题。请选择另一个名称。";
                 }
 
                 if (problem != null)
@@ -339,7 +339,7 @@ namespace vmPing.Views
             {
                 if (control is TextBox box && !Util.IsValidHtmlColor(box.Text))
                 {
-                    ShowError("Please enter a valid HTML color code.  Accepted formats are #RGB, #RRGGBB, and #AARRGGBB.  Example: #3266CF", box);
+                    ShowError("请输入有效的 HTML 颜色代码。接受的格式为 #RGB、#RRGGBB 和 #AARRGGBB。示例：#3266CF", box);
                     box.SelectAll();
                     return false;
                 }

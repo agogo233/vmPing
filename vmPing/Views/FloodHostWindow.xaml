@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:vmPing.Views"
         xmlns:converters="clr-namespace:vmPing.Converters"
-        Title="Flood host"
+        Title="泛洪主机"
         Height="250"
         Width="400"
         ResizeMode="CanMinimize"
@@ -12,7 +12,7 @@
 
     <Window.Resources>
         <!-- Value converters -->
-        <converters:BoolToStringConverter x:Key="BoolToStringConverter" FalseValue="Flood host" TrueValue="Stop flood"/>
+        <converters:BoolToStringConverter x:Key="BoolToStringConverter" FalseValue="泛洪主机" TrueValue="停止泛洪"/>
         <converters:BooleanToHiddenVisibilityConverter x:Key="BooleanToHiddenVisibilityConverter"/>
         <converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
 
@@ -152,7 +152,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Packets sent:"
+                    <TextBlock Grid.Column="0" Text="已发送："
                                HorizontalAlignment="Right" VerticalAlignment="Center"
                                Margin="0,0,15,0"
                                Foreground="{DynamicResource Theme.Text.Secondary}"
@@ -168,7 +168,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Packets received:"
+                    <TextBlock Grid.Column="0" Text="已接收："
                                HorizontalAlignment="Right" VerticalAlignment="Center"
                                Margin="0,0,15,0"
                                Foreground="{DynamicResource Theme.Text.Secondary}"
@@ -184,7 +184,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="Packets lost:"
+                    <TextBlock Grid.Column="0" Text="丢失："
                                HorizontalAlignment="Right" VerticalAlignment="Center"
                                Margin="0,0,15,0"
                                Foreground="{DynamicResource Theme.Text.Secondary}"
@@ -196,7 +196,7 @@
                 </Grid>
             </Grid>
 
-            <TextBlock Grid.Row="2" Text="Flood in progress..."
+            <TextBlock Grid.Row="2" Text="泛洪进行中..."
                        Name="StatusText"
                        Margin="0,7,0,0" HorizontalAlignment="Center"
                        Foreground="{DynamicResource Theme.Splash.Red}"
@@ -238,8 +238,8 @@
                    Padding="40,0"
                    FontSize="14">
                 <TextBlock TextWrapping="Wrap" TextAlignment="Justify">
-                    This tool will send a continuous stream of ICMP ping packets to the destination host.
-                    It typically will not generate any more than 32 kilobytes per second of network traffic.
+                    该工具将向目标主机持续发送 ICMP Ping 数据包流。
+                    通常每秒产生的网络流量不会超过 32 千字节。
                 </TextBlock>
             </Label>
         </Grid>

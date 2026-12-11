@@ -1,7 +1,7 @@
 ﻿<Window x:Class="vmPing.Views.OptionsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Options"
+        Title="选项"
         UseLayoutRounding="True"
         Height="540"
         Width="580"
@@ -35,26 +35,26 @@
 
         <TabControl TabStripPlacement="Left" HorizontalContentAlignment="Left">
             <!-- Tab: Monitoring -->
-            <TabItem Header="Monitoring" Name="GeneralTab">
+            <TabItem Header="监控" Name="GeneralTab">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <DockPanel Margin="20,0,20,15" LastChildFill="False">
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Monitoring"
+                                   Text="监控"
                                    Style="{StaticResource OptionHeaderTextStyle}"/>
                         <!-- Ping interval -->
                         <StackPanel DockPanel.Dock="Top"
                                     Orientation="Horizontal"
                                     Margin="0,10,0,0">
-                            <TextBlock Text="Ping interval:"
+                            <TextBlock Text="Ping 间隔："
                                        Width="110"/>
                             <TextBox Name="PingInterval"
                                      PreviewTextInput="NumericTextbox_PreviewTextInput"
                                      Width="60"
                                      MaxLength="5"/>
                             <ComboBox Name="PingIntervalUnits" Width="100" Margin="10,0,0,0">
-                                <ComboBoxItem Content="seconds" IsSelected="True"/>
-                                <ComboBoxItem Content="minutes"/>
-                                <ComboBoxItem Content="hours"/>
+                                <ComboBoxItem Content="秒" IsSelected="True"/>
+                                <ComboBoxItem Content="分钟"/>
+                                <ComboBoxItem Content="小时"/>
                             </ComboBox>
                         </StackPanel>
 
@@ -62,47 +62,47 @@
                         <StackPanel DockPanel.Dock="Top"
                                     Orientation="Horizontal"
                                     Margin="0,10,0,0">
-                            <TextBlock Text="Ping timeout:"
+                            <TextBlock Text="Ping 超时："
                                        Width="110"/>
                             <TextBox Name="PingTimeout"
                                      PreviewTextInput="NumericTextbox_PreviewTextInput"
                                      Width="60"
                                      MaxLength="2"/>
-                            <TextBlock Text="seconds"
+                            <TextBlock Text="秒"
                                        Margin="10,0,0,0"/>
                         </StackPanel>
 
                         <!-- Down detection -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Down detection"
+                                   Text="离线检测"
                                    Margin="0,30,0,6"
                                    Style="{StaticResource OptionSubHeaderTextStyle}"/>
                         <StackPanel DockPanel.Dock="Top"
                                     Orientation="Horizontal">
-                            <TextBlock Text="Mark a host down after"/>
+                            <TextBlock Text="主机在以下次数后标记为离线"/>
                             <TextBox Name="AlertThreshold"
                                      PreviewTextInput="NumericTextbox_PreviewTextInput"
                                      Width="60"
                                      Margin="8,0"
                                      MaxLength="2"/>
-                            <TextBlock Text="missed replies"/>
+                            <TextBlock Text="次未响应"/>
                         </StackPanel>
 
                         <!-- High latency detection -->
                         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,30,0,8">
                             <TextBlock DockPanel.Dock="Left"
-                                       Text="High latency detection"
+                                       Text="高延迟检测"
                                        Margin="0"
                                        Style="{StaticResource OptionSubHeaderTextStyle}"/>
                             <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="High latency detection">
                                 <TextBlock>
-                                    Get an alert when a host is still up but replying slowly.
+                                    当主机仍在线但响应缓慢时发出提醒。
                                     <LineBreak/>
                                     <LineBreak/>
-                                    <Bold>Dynamic:</Bold> a reply is slow when it takes longer than the host's fastest reply plus the threshold.
+                                    <Bold>动态:</Bold> 当响应时间超过该主机最快响应时间加上阈值时，视为响应缓慢。
                                     <LineBreak/>
                                     <LineBreak/>
-                                    <Bold>Fixed:</Bold> a reply is slow when it takes as long as the threshold or longer.
+                                    <Bold>固定:</Bold> 当响应时间达到或超过阈值时，视为响应缓慢。
                                 </TextBlock>
                             </Label>
                         </DockPanel>
@@ -112,15 +112,15 @@
                                     Orientation="Horizontal">
                             <RadioButton GroupName="LatencyMode"
                                          Name="LatencyOffOption"
-                                         Content="Off"
+                                         Content="关闭"
                                          IsChecked="True"/>
                             <RadioButton GroupName="LatencyMode"
                                          Name="LatencyDynamicOption"
-                                         Content="Dynamic"
+                                         Content="动态"
                                          Margin="24,0,0,0"/>
                             <RadioButton GroupName="LatencyMode"
                                          Name="LatencyFixedOption"
-                                         Content="Fixed"
+                                         Content="固定"
                                          Margin="24,0,0,0"/>
                         </StackPanel>
 
@@ -142,10 +142,10 @@
                                 <TextBlock>
                                     <TextBlock.Style>
                                         <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                            <Setter Property="Text" Value="Slow when"/>
+                                            <Setter Property="Text" Value="缓慢当"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsChecked, ElementName=LatencyFixedOption}" Value="True">
-                                                    <Setter Property="Text" Value="Slow when a reply takes"/>
+                                                    <Setter Property="Text" Value="当响应时间达到"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -159,10 +159,10 @@
                                 <TextBlock>
                                     <TextBlock.Style>
                                         <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                            <Setter Property="Text" Value="ms slower than its fastest reply"/>
+                                            <Setter Property="Text" Value="毫秒，比其最快响应更慢"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsChecked, ElementName=LatencyFixedOption}" Value="True">
-                                                    <Setter Property="Text" Value="ms or longer"/>
+                                                    <Setter Property="Text" Value="毫秒或更长"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -173,13 +173,13 @@
                             <!-- Slow reply count -->
                             <StackPanel Orientation="Horizontal"
                                         Margin="0,10,0,0">
-                                <TextBlock Text="Mark a host slow after"/>
+                                <TextBlock Text="主机在以下次数后标记为缓慢"/>
                                 <TextBox Name="HighLatencyTriggerCount"
                                          PreviewTextInput="NumericTextbox_PreviewTextInput"
                                          Width="60"
                                          Margin="8,0"
                                          MaxLength="2"/>
-                                <TextBlock Text="slow replies"/>
+                                <TextBlock Text="次缓慢响应"/>
                             </StackPanel>
                         </StackPanel>
                     </DockPanel>
@@ -187,28 +187,28 @@
             </TabItem>
 
             <!-- Tab: Advanced -->
-            <TabItem Header="Advanced" Name="AdvancedTab">
+            <TabItem Header="高级" Name="AdvancedTab">
                 <DockPanel Margin="20,0" LastChildFill="False">
 
                     <!-- Header -->
                     <TextBlock DockPanel.Dock="Top"
-                               Text="Advanced ping options"
+                               Text="高级 Ping 选项"
                                Style="{StaticResource OptionHeaderTextStyle}"/>
 
                     <!-- TTL -->
                     <StackPanel DockPanel.Dock="Top"
                                 Orientation="Horizontal"
                                 Margin="0,10,0,0">
-                        <TextBlock Text="Time to live:"
+                        <TextBlock Text="生存时间："
                                    Width="110"/>
                         <TextBox Name="TTL"
                                  PreviewTextInput="NumericTextbox_PreviewTextInput"
                                  Width="80"
                                  MaxLength="3"/>
-                        <TextBlock Text="hops"
+                        <TextBlock Text="跳"
                                    Margin="10,0,0,0"/>
                         <Label Style="{StaticResource LabelToolTip}" Tag="Time to live">
-                            How many routers a ping can pass through before it's dropped. Each router along the way counts as one hop.
+                            Ping 包在被丢弃前可以经过多少个路由器。沿途每个路由器计为一跳。
                         </Label>
                     </StackPanel>
 
@@ -221,7 +221,7 @@
                                 Margin="0">
                         <Grid Width="160">
                             <RadioButton GroupName="IcmpData"
-                                         Content="Data size"
+                                         Content="数据大小"
                                          Name="PacketSizeOption"
                                          Checked="PacketSizeOption_Checked"
                                          IsChecked="True"
@@ -234,7 +234,7 @@
                                  Width="80"
                                  MaxLength="5"
                                  IsEnabled="{Binding IsChecked, ElementName=PacketSizeOption}"/>
-                        <TextBlock Text="bytes" Margin="10,0,0,0"
+                        <TextBlock Text="字节" Margin="10,0,0,0"
                                    IsEnabled="{Binding IsChecked, ElementName=PacketSizeOption}"/>
                     </StackPanel>
 
@@ -244,7 +244,7 @@
                         <Grid DockPanel.Dock="Left"
                               Width="160">
                             <RadioButton GroupName="IcmpData"
-                                         Content="Custom data"
+                                         Content="自定义数据"
                                          Name="UseCustomPacketOption"
                                          Checked="UseCustomPacketOption_Checked"
                                          HorizontalAlignment="Left"
@@ -265,13 +265,13 @@
                     <!-- Total packet size -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,15,0,0">
                         <TextBlock Foreground="{DynamicResource Theme.Text.Secondary}"
-                                   Text="Total packet size:"/>
+                                   Text="总包大小："/>
                         <TextBlock Foreground="{DynamicResource Theme.Text.Secondary}"
                                    Name="Bytes"
                                    Margin="6,0,4,0"
                                    Text="64"/>
                         <TextBlock Foreground="{DynamicResource Theme.Text.Secondary}"
-                                   Text="bytes"/>
+                                   Text="字节"/>
                     </StackPanel>
 
                     <!-- Separator -->
@@ -281,13 +281,13 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <CheckBox DockPanel.Dock="Left"
                                   Name="DontFragment"
-                                  Content="Don't fragment"/>
+                                  Content="不分片"/>
                         <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Don't fragment">
                             <TextBlock>
-                                Tells routers to drop a packet that's too big instead of splitting it up.
+                                告知路由器丢弃过大的数据包，而不是将其拆分。
                                 <LineBreak/>
                                 <LineBreak/>
-                                Tip: turn this on and adjust the packet size to find the largest packet your network can carry (the MTU).
+                                提示：启用此项并调整包大小，以找到你的网络能承载的最大数据包（MTU）。
                             </TextBlock>
                         </Label>
                     </DockPanel>
@@ -295,42 +295,42 @@
             </TabItem>
 
             <!-- Tab: Popups -->
-            <TabItem Header="Popups" Name="PopupAlertsTab">
+            <TabItem Header="弹窗" Name="PopupAlertsTab">
                 <DockPanel Margin="20,0" LastChildFill="False">
 
                     <!-- Header -->
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <TextBlock DockPanel.Dock="Left"
-                                   Text="Popup alerts"
+                                   Text="弹窗提醒"
                                    Style="{StaticResource OptionHeaderTextStyle}"/>
                         <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Popup alerts">
                             <TextBlock>
-                                A small popup appears in the lower-right corner of your screen when a host goes down or comes back up.
+                                当主机离线或重新上线时，屏幕右下角会显示一个小弹窗。
                                 <LineBreak/>
                                 <LineBreak/>
-                                Show them always, only while vmPing is minimized, or turn them off.
+                                可选择始终显示、仅在 vmPing 最小化时显示，或关闭。
                             </TextBlock>
                         </Label>
                     </DockPanel>
 
                     <!-- When to show popups -->
                     <TextBlock DockPanel.Dock="Top"
-                               Text="Show popup alerts:"
+                               Text="显示弹窗提醒："
                                Margin="0,10,0,0"/>
                     <RadioButton DockPanel.Dock="Top"
                                  GroupName="PopupAlerts"
-                                 Content="Always"
+                                 Content="总是"
                                  Name="PopupsAlwaysOption"
                                  Margin="0,8,0,0"
                                  IsChecked="True"/>
                     <RadioButton DockPanel.Dock="Top"
                                  GroupName="PopupAlerts"
-                                 Content="Only while vmPing is minimized"
+                                 Content="仅在 vmPing 最小化时"
                                  Name="PopupsMinimizedOption"
                                  Margin="0,6"/>
                     <RadioButton DockPanel.Dock="Top"
                                  GroupName="PopupAlerts"
-                                 Content="Never"
+                                 Content="从不"
                                  Name="PopupsDisabledOption"/>
 
                     <!-- Auto-dismiss. Grayed out when popups are off. -->
@@ -339,7 +339,7 @@
                                 Margin="0,20,0,0"
                                 IsEnabled="{Binding IsChecked, ElementName=PopupsDisabledOption, Converter={StaticResource InverseBooleanConverter}}">
                         <CheckBox Name="IsAutoDismissEnabled"
-                                  Content="Close popups after"
+                                  Content="在以下时间后关闭弹窗"
                                   VerticalAlignment="Center"
                                   IsChecked="True"/>
                         <TextBox Name="AutoDismissInterval"
@@ -348,29 +348,29 @@
                                  Width="60"
                                  Margin="8,0"
                                  MaxLength="2"/>
-                        <TextBlock Text="seconds"/>
+                        <TextBlock Text="秒"/>
                     </StackPanel>
                 </DockPanel>
             </TabItem>
 
             <!-- Tab: Email Alerts -->
-            <TabItem Header="Email" Name="EmailAlertsTab">
+            <TabItem Header="电子邮件" Name="EmailAlertsTab">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <DockPanel Margin="20,0,20,15">
 
                         <!-- Header -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Email alerts"
+                                   Text="电子邮件提醒"
                                    Style="{StaticResource OptionHeaderTextStyle}"/>
 
                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,15,0,15">
                             <CheckBox DockPanel.Dock="Top"
                                       Name="IsEmailAlertsEnabled"
-                                      Content="Enable email alerts"
+                                      Content="启用电子邮件提醒"
                                       Click="IsEmailAlertsEnabled_Click"
                                       IsChecked="True"/>
                             <Label Style="{StaticResource LabelToolTip}" Tag="Enable email alerts">
-                                Send an email every time a host goes down or comes back up.
+                                每当主机离线或重新上线时发送一封电子邮件。
                             </Label>
                         </StackPanel>
 
@@ -391,14 +391,14 @@
 
                             <!-- Server information subheading -->
                             <TextBlock DockPanel.Dock="Top"
-                                       Text="Server information"
+                                       Text="服务器信息"
                                        Margin="0,0,0,6"
                                        Style="{StaticResource OptionSubHeaderTextStyle}"/>
 
                             <!-- SMTP Server-->
                             <DockPanel>
                                 <Grid Width="120">
-                                    <TextBlock Text="SMTP server"/>
+                                    <TextBlock Text="SMTP 服务器"/>
                                 </Grid>
                                 <TextBox Name="SmtpServer"/>
                             </DockPanel>
@@ -406,7 +406,7 @@
                             <!-- SMTP Port -->
                             <DockPanel>
                                 <Grid Width="120">
-                                    <TextBlock Text="Port"/>
+                                    <TextBlock Text="端口"/>
                                 </Grid>
                                 <TextBox Name="SmtpPort"
                                          PreviewTextInput="NumericTextbox_PreviewTextInput"
@@ -414,7 +414,7 @@
                                          MaxLength="5"
                                          Width="75"/>
                                 <CheckBox Name="IsSmtpSslEnabled"
-                                          Content="Use STARTTLS"
+                                          Content="使用 STARTTLS"
                                           FontSize="13"
                                           Margin="50,0,0,0"/>
                             </DockPanel>
@@ -422,12 +422,12 @@
                             <!-- SMTP User. Authentication is used when a username is entered. -->
                             <DockPanel>
                                 <Grid Width="120">
-                                    <TextBlock Text="Username"/>
+                                    <TextBlock Text="用户名"/>
                                 </Grid>
                                 <Grid>
                                     <TextBox Name="SmtpUsername"/>
                                     <!-- Placeholder, shown while the username is empty -->
-                                    <TextBlock Text="(optional)"
+                                    <TextBlock Text="（可选）"
                                                Margin="6,0,0,0"
                                                HorizontalAlignment="Left"
                                                VerticalAlignment="Center"
@@ -451,14 +451,14 @@
                             <!-- SMTP Password -->
                             <DockPanel>
                                 <Grid Width="120">
-                                    <TextBlock Text="Password"/>
+                                    <TextBlock Text="密码"/>
                                 </Grid>
                                 <Grid>
                                     <PasswordBox Name="SmtpPassword"
                                                  PasswordChanged="SmtpPassword_PasswordChanged"/>
                                     <!-- Placeholder, shown while the password is empty. PasswordChanged shows and hides it. -->
                                     <TextBlock x:Name="SmtpPasswordPlaceholder"
-                                               Text="(optional)"
+                                               Text="（可选）"
                                                Margin="6,0,0,0"
                                                HorizontalAlignment="Left"
                                                VerticalAlignment="Center"
@@ -470,14 +470,14 @@
 
                             <!-- Email addresses subheading -->
                             <TextBlock DockPanel.Dock="Top"
-                                       Text="Email addresses"
+                                       Text="电子邮件地址"
                                        Margin="0,12,0,6"
                                        Style="{StaticResource OptionSubHeaderTextStyle}"/>
 
                             <!-- From Address-->
                             <DockPanel>
                                 <Grid Width="120">
-                                    <TextBlock Text="From address"/>
+                                    <TextBlock Text="发件地址"/>
                                 </Grid>
                                 <TextBox Name="EmailFromAddress"/>
                             </DockPanel>
@@ -485,7 +485,7 @@
                             <!-- Recipient Address-->
                             <DockPanel>
                                 <Grid Width="120">
-                                    <TextBlock Text="Recipient address"/>
+                                    <TextBlock Text="收件地址"/>
                                 </Grid>
                                 <TextBox Name="EmailRecipientAddress"
                                          LostFocus="EmailRecipientAddress_LostFocus"/>
@@ -499,7 +499,7 @@
                                     Click="TestEmail_Click"
                                     Padding="15,5"
                                     Margin="0,18,0,0"
-                                    Content="Send test email"
+                                    Content="发送测试邮件"
                                     HorizontalAlignment="Left"/>
                         </DockPanel>
                     </DockPanel>
@@ -507,19 +507,19 @@
             </TabItem>
 
             <!-- Tab: Sounds -->
-            <TabItem Header="Sounds" Name="AudioAlertTab">
+            <TabItem Header="声音" Name="AudioAlertTab">
                 <DockPanel Margin="20,0" LastChildFill="False">
 
                     <!-- Header -->
                     <TextBlock DockPanel.Dock="Top"
-                               Text="Sound alerts"
+                               Text="声音提醒"
                                Style="{StaticResource OptionHeaderTextStyle}"/>
 
                     <!-- Host down: checkbox, file, then browse and play -->
                     <CheckBox DockPanel.Dock="Top"
                               Name="IsAudioDownAlertEnabled"
                               Click="IsAudioDownAlertEnabled_Click"
-                              Content="Play a sound when a host goes down"
+                              Content="主机离线时播放声音"
                               Margin="0,15,0,0"
                               MinHeight="20"
                               IsChecked="True"/>
@@ -529,7 +529,7 @@
                         <Grid>
                             <TextBox Name="AudioDownFilePath"/>
                             <!-- Placeholder, shown while no file is chosen -->
-                            <TextBlock Text="Choose a .wav file"
+                            <TextBlock Text="选择 .wav 文件"
                                        Margin="6,0,0,0"
                                        HorizontalAlignment="Left"
                                        VerticalAlignment="Center"
@@ -553,12 +553,12 @@
                             <Button Style="{StaticResource ButtonStyle}"
                                     Click="AudioDownBrowse_Click"
                                     Width="85"
-                                    Content="Browse..."/>
+                                    Content="浏览..."/>
                             <Button Style="{StaticResource ButtonStyle}"
                                     Click="AudioDownPlay_Click"
                                     Width="85"
                                     Margin="8,0,0,0"
-                                    Content="Play"
+                                    Content="播放"
                                     IsEnabled="{Binding Text, ElementName=AudioDownFilePath, Converter={StaticResource StringLengthToBoolConverter}}"/>
                         </StackPanel>
                     </StackPanel>
@@ -567,7 +567,7 @@
                     <CheckBox DockPanel.Dock="Top"
                               Name="IsAudioUpAlertEnabled"
                               Click="IsAudioUpAlertEnabled_Click"
-                              Content="Play a sound when a host comes back up"
+                              Content="主机重新上线时播放声音"
                               Margin="0,25,0,0"
                               IsChecked="True"/>
                     <StackPanel DockPanel.Dock="Top"
@@ -576,7 +576,7 @@
                         <Grid>
                             <TextBox Name="AudioUpFilePath"/>
                             <!-- Placeholder, shown while no file is chosen -->
-                            <TextBlock Text="Choose a .wav file"
+                            <TextBlock Text="选择 .wav 文件"
                                        Margin="6,0,0,0"
                                        HorizontalAlignment="Left"
                                        VerticalAlignment="Center"
@@ -600,12 +600,12 @@
                             <Button Style="{StaticResource ButtonStyle}"
                                     Click="AudioUpBrowse_Click"
                                     Width="85"
-                                    Content="Browse..."/>
+                                    Content="浏览..."/>
                             <Button Style="{StaticResource ButtonStyle}"
                                     Click="AudioUpPlay_Click"
                                     Width="85"
                                     Margin="8,0,0,0"
-                                    Content="Play"
+                                    Content="播放"
                                     IsEnabled="{Binding Text, ElementName=AudioUpFilePath, Converter={StaticResource StringLengthToBoolConverter}}"/>
                         </StackPanel>
                     </StackPanel>
@@ -613,33 +613,33 @@
             </TabItem>
 
             <!-- Tab: Logging -->
-            <TabItem Header="Logging" Name="LogOutputTab">
+            <TabItem Header="日志" Name="LogOutputTab">
                 <DockPanel Margin="20,0" LastChildFill="False">
 
                     <!-- Header -->
                     <TextBlock DockPanel.Dock="Top"
-                               Text="Logging"
+                               Text="日志"
                                Style="{StaticResource OptionHeaderTextStyle}"/>
 
                     <!-- Log all ping output -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,15,0,0">
                         <CheckBox Name="IsLogOutputEnabled"
-                                  Content="Save ping output (one file per host)"/>
+                                  Content="保存 Ping 输出（每个主机一个文件）"/>
                         <Label Style="{StaticResource LabelToolTip}" Tag="Save ping output">
-                            Save each host's ping output to its own text file (hostname.txt) in the log folder.
+                            将每个主机的 Ping 输出保存到日志文件夹中各自的文本文件（hostname.txt）。
                         </Label>
                     </StackPanel>
 
                     <!-- Log status changes -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,10,0,0">
                         <CheckBox Name="IsLogStatusChangesEnabled"
-                                  Content="Save status changes (vmPing-status.txt)"/>
+                                  Content="保存状态变更（vmPing-status.txt）"/>
                         <Label Style="{StaticResource LabelToolTip}" Tag="Save status changes">
                             <TextBlock>
-                                Record each time a host goes down or comes back up in vmPing-status.txt in the log folder.
+                                在日志文件夹的 vmPing-status.txt 中记录每次主机离线或重新上线。
                                 <LineBreak/>
                                 <LineBreak/>
-                                The file is tab separated, so it opens neatly in Excel or imports into a database.
+                                该文件以制表符分隔，可在 Excel 中整齐打开或导入数据库。
                             </TextBlock>
                         </Label>
                     </StackPanel>
@@ -659,7 +659,7 @@
                                 </Style.Triggers>
                             </Style>
                         </StackPanel.Style>
-                        <TextBlock Text="Log folder"/>
+                        <TextBlock Text="日志文件夹"/>
                         <Grid Margin="0,4,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -671,11 +671,11 @@
                                     Click="BrowseLogFolder_Click"
                                     Width="85"
                                     Margin="8,0,0,0"
-                                    Content="Browse..."/>
+                                    Content="浏览..."/>
                         </Grid>
                         <Button Style="{StaticResource LinkButtonStyle}"
                                 Click="OpenLogFolder_Click"
-                                Content="Open folder"
+                                Content="打开文件夹"
                                 HorizontalAlignment="Left"
                                 Margin="0,8,0,0"/>
                     </StackPanel>
@@ -683,40 +683,40 @@
             </TabItem>
 
             <!-- Tab: Window -->
-            <TabItem Header="Window" Name="WindowTab">
+            <TabItem Header="窗口" Name="WindowTab">
                 <DockPanel Margin="20,0" LastChildFill="False">
 
                     <!-- Header -->
                     <TextBlock DockPanel.Dock="Top"
-                               Text="Window"
+                               Text="窗口"
                                Style="{StaticResource OptionHeaderTextStyle}"/>
 
                     <!-- Always on top -->
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,15,0,0">
                         <CheckBox DockPanel.Dock="Left"
                                   Name="IsAlwaysOnTopEnabled"
-                                  Content="Always on top"/>
+                                  Content="置顶显示"/>
                         <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Always on top">
-                            Keep vmPing visible above your other windows.
+                            让 vmPing 始终显示在其他窗口之上。
                         </Label>
                     </DockPanel>
 
                     <!-- System tray -->
                     <TextBlock DockPanel.Dock="Top"
-                               Text="System tray"
+                               Text="系统托盘"
                                Margin="0,20,0,0"
                                Style="{StaticResource OptionSubHeaderTextStyle}"/>
                     <!-- Minimize to tray -->
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,6,0,0">
                         <CheckBox DockPanel.Dock="Left"
                                   Name="IsMinimizeToTrayEnabled"
-                                  Content="Minimize to tray"/>
+                                  Content="最小化到托盘"/>
                         <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Minimize to tray">
                             <TextBlock>
-                                Minimizing vmPing sends it to the system tray instead of the taskbar. Click the tray icon to bring it back.
+                                最小化 vmPing 时将其发送到系统托盘而不是任务栏。点击托盘图标可将其恢复。
                                 <LineBreak/>
                                 <LineBreak/>
-                                Can't see the icon? Windows may hide it under the ^ arrow. To keep it showing, open the taskbar settings and turn vmPing on under the system tray icons. (Steps vary by Windows version.)
+                                看不到图标？窗口s 可能将其隐藏在 ^ 箭头下。若要始终显示，请打开任务栏设置，在系统托盘图标下启用 vmPing。（步骤因 窗口s 版本而异。）
                             </TextBlock>
                         </Label>
                     </DockPanel>
@@ -724,13 +724,13 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,10,0,0">
                         <CheckBox DockPanel.Dock="Left"
                                   Name="IsExitToTrayEnabled"
-                                  Content="Close to tray"/>
+                                  Content="关闭到托盘"/>
                         <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Close to tray">
                             <TextBlock>
-                                Closing the window keeps vmPing running in the system tray. To quit, right-click the tray icon and choose Exit vmPing.
+                                关闭窗口会让 vmPing 继续在系统托盘运行。要退出，请右键点击托盘图标并选择“退出 vmPing”。
                                 <LineBreak/>
                                 <LineBreak/>
-                                Can't see the icon? Windows may hide it under the ^ arrow. To keep it showing, open the taskbar settings and turn vmPing on under the system tray icons. (Steps vary by Windows version.)
+                                看不到图标？窗口s 可能将其隐藏在 ^ 箭头下。若要始终显示，请打开任务栏设置，在系统托盘图标下启用 vmPing。（步骤因 窗口s 版本而异。）
                             </TextBlock>
                         </Label>
                     </DockPanel>
@@ -738,34 +738,34 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,10,0,0">
                         <CheckBox DockPanel.Dock="Left"
                                   Name="IsAlwaysShowTrayIconEnabled"
-                                  Content="Always show tray icon"/>
+                                  Content="始终显示托盘图标"/>
                         <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Always show tray icon">
-                            Keep vmPing's icon in the system tray all the time, not just when it's minimized or closed to the tray. Click the icon to bring vmPing to the front.
+                            让 vmPing 的图标始终显示在系统托盘中，而不只是在最小化或关闭到托盘时。点击图标可将 vmPing 置于前台。
                         </Label>
                     </DockPanel>
                 </DockPanel>
             </TabItem>
 
             <!-- Tab: Startup -->
-            <TabItem Header="Startup" Name="StartupTab">
+            <TabItem Header="启动" Name="StartupTab">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <DockPanel Margin="20,0,20,15" LastChildFill="False">
 
                         <!-- Header -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Startup"
+                                   Text="启动"
                                    Style="{StaticResource OptionHeaderTextStyle}"/>
 
                         <!-- Startup mode selection -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="When vmPing opens:"
+                                   Text="当 vmPing 打开时："
                                    Margin="0,0,0,5"/>
                         <ComboBox DockPanel.Dock="Top"
                                   Name="StartupMode"
                                   Width="240">
-                            <ComboBoxItem Content="Show empty probes" Tag="Standard" IsSelected="True"/>
-                            <ComboBoxItem Content="Open the multi-input window" Tag="Standard"/>
-                            <ComboBoxItem Content="Load a favorite" Tag="Favorite"/>
+                            <ComboBoxItem Content="显示空白探针" Tag="Standard" IsSelected="True"/>
+                            <ComboBoxItem Content="打开多输入窗口" Tag="Standard"/>
+                            <ComboBoxItem Content="加载收藏" Tag="Favorite"/>
                         </ComboBox>
                         <!-- Initial probe / column count -->
                         <StackPanel DockPanel.Dock="Top"
@@ -784,7 +784,7 @@
                             </StackPanel.Style>
                             <!-- Probe count -->
                             <StackPanel Margin="0,0,30,0">
-                                <TextBlock Text="Probes:"
+                                <TextBlock Text="探针数："
                                            Margin="0,0,0,4"/>
                                 <TextBox Name="InitialProbeCount"
                                          PreviewTextInput="NumericTextbox_PreviewTextInput"
@@ -794,7 +794,7 @@
                             </StackPanel>
                             <!-- Column count-->
                             <StackPanel>
-                                <TextBlock Text="Columns:"
+                                <TextBlock Text="列数："
                                            Margin="0,0,0,4"/>
                                 <TextBox Name="InitialColumnCount"
                                          PreviewTextInput="NumericTextbox_PreviewTextInput"
@@ -820,7 +820,7 @@
                             </StackPanel.Style>
                             <!-- Favorite selection -->
                             <StackPanel Margin="0,0,35,0">
-                                <TextBlock Text="Select a favorite:"
+                                <TextBlock Text="选择一个收藏："
                                            Margin="0,0,0,4"/>
                                 <ComboBox DockPanel.Dock="Top"
                                           Name="InitialFavorite"
@@ -833,41 +833,41 @@
                         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,20,0,0">
                             <CheckBox DockPanel.Dock="Left"
                                       Name="IsStartMinimizedEnabled"
-                                      Content="Start minimized"/>
+                                      Content="启动时最小化"/>
                             <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Start minimized">
                                 <TextBlock>
-                                    Open vmPing minimized to the taskbar.
+                                    以最小化到任务栏的方式打开 vmPing。
                                     <LineBreak/>
                                     <LineBreak/>
-                                    If Minimize to tray is also on, vmPing starts hidden in the system tray instead.
+                                    如果同时启用了“最小化到托盘”，则 vmPing 会改为在系统托盘中隐藏启动。
                                     <LineBreak/>
                                     <LineBreak/>
-                                    This only applies to the first copy. If vmPing is already running, a new copy opens normally.
+                                    这仅适用于第一个实例。如果 vmPing 已在运行，新实例将正常打开。
                                 </TextBlock>
                             </Label>
                         </DockPanel>
 
                         <!-- Window size -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Window size"
+                                   Text="窗口大小"
                                    Margin="0,20,0,6"
                                    Style="{StaticResource OptionSubHeaderTextStyle}"/>
                         <RadioButton DockPanel.Dock="Top"
                                      GroupName="WindowSize"
                                      Name="WindowSizeRememberOption"
-                                     Content="Remember the last size"
+                                     Content="记住上次大小"
                                      Margin="0,0,0,6"/>
                         <StackPanel DockPanel.Dock="Top"
                                     Orientation="Horizontal">
                             <Grid Width="150">
                                 <RadioButton GroupName="WindowSize"
                                              Name="WindowSizeFixedOption"
-                                             Content="Fixed size:"
+                                             Content="固定大小："
                                              IsChecked="True"
                                              HorizontalAlignment="Left"
                                              VerticalAlignment="Center"/>
                             </Grid>
-                            <TextBlock Text="Width"
+                            <TextBlock Text="宽度"
                                        VerticalAlignment="Center"
                                        Margin="0,0,5,0"/>
                             <TextBox Name="FixedWindowWidth"
@@ -875,7 +875,7 @@
                                      IsEnabled="{Binding ElementName=WindowSizeFixedOption, Path=IsChecked}"
                                      Width="60"
                                      MaxLength="4"/>
-                            <TextBlock Text="Height"
+                            <TextBlock Text="高度"
                                        VerticalAlignment="Center"
                                        Margin="15,0,5,0"/>
                             <TextBox Name="FixedWindowHeight"
@@ -887,29 +887,29 @@
 
                         <!-- Window position -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Window position"
+                                   Text="窗口位置"
                                    Margin="0,20,0,6"
                                    Style="{StaticResource OptionSubHeaderTextStyle}"/>
                         <RadioButton DockPanel.Dock="Top"
                                      GroupName="WindowPosition"
                                      Name="WindowPositionDefaultOption"
-                                     Content="Let Windows choose"
+                                     Content="由 Windows 决定"
                                      IsChecked="True"/>
                         <RadioButton DockPanel.Dock="Top"
                                      GroupName="WindowPosition"
                                      Name="WindowPositionRememberOption"
-                                     Content="Remember the last position"
+                                     Content="记住上次位置"
                                      Margin="0,6"/>
                         <StackPanel DockPanel.Dock="Top"
                                     Orientation="Horizontal">
                             <Grid Width="150">
                                 <RadioButton GroupName="WindowPosition"
                                              Name="WindowPositionFixedOption"
-                                             Content="Fixed position:"
+                                             Content="固定位置："
                                              HorizontalAlignment="Left"
                                              VerticalAlignment="Center"/>
                             </Grid>
-                            <TextBlock Text="Left"
+                            <TextBlock Text="左"
                                        VerticalAlignment="Center"
                                        Margin="0,0,5,0"/>
                             <TextBox Name="FixedWindowLeft"
@@ -917,7 +917,7 @@
                                      IsEnabled="{Binding ElementName=WindowPositionFixedOption, Path=IsChecked}"
                                      Width="60"
                                      MaxLength="5"/>
-                            <TextBlock Text="Top"
+                            <TextBlock Text="上"
                                        VerticalAlignment="Center"
                                        Margin="15,0,5,0"/>
                             <TextBox Name="FixedWindowTop"
@@ -931,7 +931,7 @@
             </TabItem>
 
             <!-- Tab: Appearance -->
-            <TabItem Header="Appearance" Name="AppearanceTab">
+            <TabItem Header="外观" Name="AppearanceTab">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <DockPanel LastChildFill="False"
                                Margin="20,0,20,20">
@@ -948,12 +948,12 @@
 
                         <!-- Header -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Appearance"
+                                   Text="外观"
                                    Style="{StaticResource OptionHeaderTextStyle}"/>
 
                         <!-- Theme -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Theme"
+                                   Text="主题"
                                    Margin="0,10,0,6"
                                    Style="{StaticResource OptionSubHeaderTextStyle}"/>
 
@@ -986,7 +986,7 @@
                                     Click="ManageThemes_Click"
                                     Padding="15,5"
                                     Margin="8,0,0,0"
-                                    Content="Manage themes..."/>
+                                    Content="管理主题..."/>
                         </Grid>
 
                         <!-- Theme sample: the selected theme's probe colors -->
@@ -995,37 +995,37 @@
                                      Columns="6"
                                      Margin="0,8,0,0">
                             <Border Style="{StaticResource ThemeSampleStyle}" Background="{Binding BackgroundInactive, Converter={StaticResource StringToBrushConverter}}">
-                                <TextBlock Text="Inactive" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundInactive, Converter={StaticResource StringToBrushConverter}}"/>
+                                <TextBlock Text="非活动" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundInactive, Converter={StaticResource StringToBrushConverter}}"/>
                             </Border>
                             <Border Style="{StaticResource ThemeSampleStyle}" Background="{Binding BackgroundUp, Converter={StaticResource StringToBrushConverter}}">
-                                <TextBlock Text="Up" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundUp, Converter={StaticResource StringToBrushConverter}}"/>
+                                <TextBlock Text="在线" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundUp, Converter={StaticResource StringToBrushConverter}}"/>
                             </Border>
                             <Border Style="{StaticResource ThemeSampleStyle}" Background="{Binding BackgroundDown, Converter={StaticResource StringToBrushConverter}}">
-                                <TextBlock Text="Down" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundDown, Converter={StaticResource StringToBrushConverter}}"/>
+                                <TextBlock Text="离线" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundDown, Converter={StaticResource StringToBrushConverter}}"/>
                             </Border>
                             <Border Style="{StaticResource ThemeSampleStyle}" Background="{Binding BackgroundIndeterminate, Converter={StaticResource StringToBrushConverter}}">
-                                <TextBlock Text="Warning" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundIndeterminate, Converter={StaticResource StringToBrushConverter}}"/>
+                                <TextBlock Text="警告" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundIndeterminate, Converter={StaticResource StringToBrushConverter}}"/>
                             </Border>
                             <Border Style="{StaticResource ThemeSampleStyle}" Background="{Binding BackgroundError, Converter={StaticResource StringToBrushConverter}}">
-                                <TextBlock Text="Error" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundError, Converter={StaticResource StringToBrushConverter}}"/>
+                                <TextBlock Text="错误" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundError, Converter={StaticResource StringToBrushConverter}}"/>
                             </Border>
                             <Border Style="{StaticResource ThemeSampleStyle}" Background="{Binding BackgroundTool, Converter={StaticResource StringToBrushConverter}}">
-                                <TextBlock Text="Tool" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundTool, Converter={StaticResource StringToBrushConverter}}"/>
+                                <TextBlock Text="工具" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{Binding ForegroundTool, Converter={StaticResource StringToBrushConverter}}"/>
                             </Border>
                         </UniformGrid>
 
                         <!-- Probes -->
                         <TextBlock DockPanel.Dock="Top"
-                                   Text="Probes"
+                                   Text="探针"
                                    Margin="0,20,0,0"
                                    Style="{StaticResource OptionSubHeaderTextStyle}"/>
                         <!-- Space between probes -->
                         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,6,0,0">
                             <CheckBox DockPanel.Dock="Left"
                                       Name="IsProbeSpacingEnabled"
-                                      Content="Space between probes"/>
+                                      Content="探针间间距"/>
                             <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Space between probes">
-                                Add a small gap between probes and round their corners. Turn it off to fit probes edge to edge, with a thin line between them.
+                                在探针之间添加小间距并将边角圆角化。关闭后探针紧贴排列，之间以细线分隔。
                             </Label>
                         </DockPanel>
                     </DockPanel>
@@ -1040,7 +1040,7 @@
             <DockPanel Margin="9" HorizontalAlignment="Right">
                 <CheckBox DockPanel.Dock="Top"
                           Name="SaveAsDefaults"
-                          Content="Keep these settings next time vmPing starts"
+                          Content="下次启动 vmPing 时保留这些设置"
                           FontSize="13"
                           HorizontalAlignment="Right"/>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,9,0,0" HorizontalAlignment="Right">
@@ -1049,11 +1049,11 @@
                             Margin="0,0,9,0"
                             IsDefault="True"
                             Width="85"
-                            Content="OK"/>
+                            Content="确定"/>
                     <Button Style="{StaticResource ButtonStyle}"
                             IsCancel="True"
                             Width="85"
-                            Content="Cancel"/>
+                            Content="取消"/>
                 </StackPanel>
             </DockPanel>
         </Border>

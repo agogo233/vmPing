@@ -169,7 +169,7 @@ namespace vmPing.Views
         {
             using (System.Windows.Forms.SaveFileDialog exportDialog = new System.Windows.Forms.SaveFileDialog())
             {
-                exportDialog.Title = "Export";
+                exportDialog.Title = "导出";
                 exportDialog.RestoreDirectory = true;
                 exportDialog.OverwritePrompt = true;
                 exportDialog.AddExtension = true;
@@ -218,7 +218,7 @@ namespace vmPing.Views
             }
             catch (Exception ex)
             {
-                DialogWindow errorWindow = DialogWindow.ErrorWindow($"Failed to write to '{filePath}'. {ex.Message}");
+                DialogWindow errorWindow = DialogWindow.ErrorWindow($"写入“{filePath}”失败。{ex.Message}");
                 errorWindow.Owner = this;
                 errorWindow.ShowDialog();
             }

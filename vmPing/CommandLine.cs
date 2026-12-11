@@ -46,7 +46,7 @@ namespace vmPing
                         }
                         catch (Exception ex)
                         {
-                            errors.AppendLine($"Unable to read \"{args[i]}\": {ex.Message}");
+                            errors.AppendLine($"无法读取“{args[i]}”：{ex.Message}");
                         }
                     }
                     else
@@ -65,7 +65,7 @@ namespace vmPing
                         }
                         else
                         {
-                            errors.AppendLine($"-i: Ping interval must be between {MinInterval} and {MaxInterval}.");
+                            errors.AppendLine($"-i：Ping 间隔必须在 {MinInterval} 和 {MaxInterval} 之间。");
                         }
                         break;
 
@@ -76,7 +76,7 @@ namespace vmPing
                         }
                         else
                         {
-                            errors.AppendLine($"-w: Ping timeout must be between {MinTimeout} and {MaxTimeout}.");
+                            errors.AppendLine($"-w：Ping 超时必须在 {MinTimeout} 和 {MaxTimeout} 之间。");
                         }
                         break;
 
@@ -92,7 +92,7 @@ namespace vmPing
                         return new List<string>();
 
                     default:
-                        errors.AppendLine($"{args[i]}: Unknown option.");
+                        errors.AppendLine($"{args[i]}：未知选项。");
                         break;
                 }
             }

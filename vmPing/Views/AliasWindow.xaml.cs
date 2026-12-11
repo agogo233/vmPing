@@ -24,8 +24,8 @@ namespace vmPing.Views
             {
                 _originalHost = hostname;
                 NewAlias.Text = alias;
-                Title = "Edit alias";
-                Header.Text = "Edit an alias";
+                Title = "编辑别名";
+                Header.Text = "编辑别名";
                 RemoveButton.Visibility = Visibility.Visible;
             }
 
@@ -63,7 +63,7 @@ namespace vmPing.Views
             if (isHostChanged && aliases.TryGetValue(hostname, out string existingAlias))
             {
                 DialogWindow warningWindow = DialogWindow.WarningWindow(
-                    message: $"{hostname} already has the alias {existingAlias}. Would you like to replace it?",
+                    message: $"主机 {hostname} 已有别名 {existingAlias}。是否要替换它？",
                     confirmButtonText: Strings.DialogButton_Overwrite);
                 warningWindow.Owner = this;
                 if (warningWindow.ShowDialog() != true)

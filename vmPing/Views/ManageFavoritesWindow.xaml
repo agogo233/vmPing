@@ -85,8 +85,8 @@
                                         <Border x:Name="GroupHeader" Background="Transparent">
                                             <Border.ContextMenu>
                                                 <ContextMenu>
-                                                    <MenuItem Header="Rename group..." Click="RenameGroup_Click"/>
-                                                    <MenuItem Header="Remove group" Click="RemoveGroup_Click"/>
+                                                    <MenuItem Header="重命名分组..." Click="RenameGroup_Click"/>
+                                                    <MenuItem Header="移除分组" Click="RemoveGroup_Click"/>
                                                 </ContextMenu>
                                             </Border.ContextMenu>
                                             <TextBlock Text="{Binding Name}"
@@ -125,7 +125,7 @@
 
                     <!-- Shown when there are no favorites -->
                     <TextBlock x:Name="EmptyListText"
-                               Text="No favorites yet."
+                               Text="暂无收藏。"
                                Foreground="{DynamicResource Theme.Text.Secondary}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
@@ -136,17 +136,17 @@
                     <Button x:Name="NewButton"
                             Margin="0,0,3,0"
                             Style="{StaticResource ButtonStyle}"
-                            Content="_New"
+                            Content="_新建"
                             Click="New_Click"/>
                     <Button x:Name="DuplicateButton"
                             Margin="3,0"
                             Style="{StaticResource ButtonStyle}"
-                            Content="D_uplicate"
+                            Content="_复制"
                             Click="Duplicate_Click"/>
                     <Button x:Name="DeleteButton"
                             Margin="3,0,0,0"
                             Style="{StaticResource ButtonStyle}"
-                            Content="_Delete"
+                            Content="_删除"
                             Click="Delete_Click"/>
                 </UniformGrid>
             </Grid>
@@ -176,7 +176,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Name"
+                                <TextBlock Text="名称"
                                            Foreground="{DynamicResource Theme.Text}"
                                            FontSize="14"/>
                                 <TextBox x:Name="FavoriteName"
@@ -185,7 +185,7 @@
                                          TextChanged="Editor_TextChanged"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Width="80" Margin="20,0,0,0">
-                                <TextBlock Text="Columns"
+                                <TextBlock Text="列数"
                                            Foreground="{DynamicResource Theme.Text}"
                                            FontSize="14"/>
                                 <TextBox x:Name="FavoriteColumns"
@@ -195,7 +195,7 @@
                                          TextChanged="Editor_TextChanged"/>
                             </StackPanel>
                             <StackPanel Grid.Row="1" Margin="0,10,0,0">
-                                <TextBlock Text="Group"
+                                <TextBlock Text="分组"
                                            Foreground="{DynamicResource Theme.Text}"
                                            FontSize="14"/>
                                 <!-- Pick an existing group, or type a new one. Leave it empty for no group. -->
@@ -205,7 +205,7 @@
                                               IsEditable="True"
                                               TextBoxBase.TextChanged="Editor_TextChanged"/>
                                     <!-- Placeholder, shown while no group is entered -->
-                                    <TextBlock Text="(optional)"
+                                    <TextBlock Text="（可选）"
                                                Margin="6,0,0,0"
                                                VerticalAlignment="Center"
                                                FontSize="14"
@@ -231,19 +231,19 @@
 
                         <!-- Hosts -->
                         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,14,0,0">
-                            <TextBlock Text="Hosts"
+                            <TextBlock Text="主机"
                                        Foreground="{DynamicResource Theme.Text}"
                                        FontSize="14"
                                        VerticalAlignment="Center"/>
                             <Label Style="{StaticResource LabelToolTip}" Tag="Hosts" MaxWidth="380">
                                 <TextBlock>
-                                    Enter one host per line, or separate them with commas.
+                                    每行输入一个主机，或用逗号分隔。
                                     <LineBreak/>
                                     <LineBreak/>
-                                    To label a host, add # and a name after it, like 10.0.0.1 # Router. Start a line with # to make it a comment.
+                                    要标记主机，在主机后添加 # 和名称，例如 10.0.0.1 # Router。以 # 开头的行作为注释。
                                     <LineBreak/>
                                     <LineBreak/>
-                                    Have a text file of hosts? Drag and drop it here.
+                                    有主机文本文件？拖放到这里。
                                 </TextBlock>
                             </Label>
                         </StackPanel>
@@ -265,27 +265,27 @@
                         <!-- Save and revert -->
                         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
                             <TextBlock x:Name="UnsavedText"
-                                       Text="Unsaved changes"
+                                       Text="未保存的更改"
                                        Foreground="{DynamicResource Theme.Text.Secondary}"
                                        VerticalAlignment="Center"
                                        Margin="0,0,9,0"/>
                             <Button x:Name="RevertButton"
                                     Margin="0,0,12,0"
                                     Style="{StaticResource LinkButtonStyle}"
-                                    Content="_Revert"
+                                    Content="_还原"
                                     Click="Revert_Click"/>
                             <Button x:Name="SaveButton"
                                     Width="85"
                                     Margin="9,0,0,0"
                                     Style="{StaticResource ButtonStyle}"
-                                    Content="_Save"
+                                    Content="_保存"
                                     Click="Save_Click"/>
                         </StackPanel>
                     </Grid>
 
                     <!-- Shown when no favorite is selected -->
                     <TextBlock x:Name="NoSelectionText"
-                               Text="Select a favorite to edit it, or click New to create one."
+                               Text="选择一个收藏进行编辑，或点击“新建”创建一个。"
                                Foreground="{DynamicResource Theme.Text.Secondary}"
                                TextWrapping="Wrap"
                                TextAlignment="Center"
@@ -318,12 +318,12 @@
                     Width="85"
                     IsDefault="True"
                     Style="{StaticResource ButtonStyle}"
-                    Content="_Open"
+                    Content="_打开"
                     Click="Open_Click"/>
             <Button Width="85"
                     Margin="9,0,0,0"
                     Style="{StaticResource ButtonStyle}"
-                    Content="_Close"
+                    Content="_关闭"
                     Click="Close_Click"/>
         </StackPanel>
     </Grid>

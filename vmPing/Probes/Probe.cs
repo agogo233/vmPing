@@ -276,10 +276,10 @@ namespace vmPing.Probes
             // Display stats and round trip times.
             AddHistory(string.Empty);
             AddHistory(
-                $"Sent {Statistics.Sent}, " +
-                $"Received {Statistics.Received}, " +
-                $"Lost {Statistics.Sent - Statistics.Received} " +
-                $"({(100 * (Statistics.Sent - Statistics.Received)) / Statistics.Sent}% loss)");
+                $"已发送 {Statistics.Sent}，" +
+                $"已接收 {Statistics.Received}，" +
+                $"丢失 {Statistics.Sent - Statistics.Received} " +
+                $"({(100 * (Statistics.Sent - Statistics.Received)) / Statistics.Sent}% 丢失)");
 
             if (Statistics.Received > 0)
             {

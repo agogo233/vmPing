@@ -345,13 +345,13 @@ namespace vmPing.Views
             FavoriteName.SelectAll();
         }
 
-        // Returns "Name (copy)", or "Name (copy 2)" and so on if that already exists.
+        // Returns "名称（副本）", or "名称（副本 2）" and so on if that already exists.
         private static string GetCopyTitle(string title)
         {
-            string copyTitle = $"{title} (copy)";
+            string copyTitle = $"{title}（副本）";
             for (int i = 2; Favorite.TitleExists(copyTitle); i++)
             {
-                copyTitle = $"{title} (copy {i})";
+                copyTitle = $"{title}（副本 {i}）";
             }
             return copyTitle;
         }
@@ -398,12 +398,12 @@ namespace vmPing.Views
             }
             if (!int.TryParse(FavoriteColumns.Text, out int columnCount) || columnCount < 1 || columnCount > 10)
             {
-                ShowError("Please enter a valid number of columns (between 1 and 10).", FavoriteColumns);
+                ShowError("请输入有效的列数（1 到 10）。", FavoriteColumns);
                 return;
             }
             if (hostnames.Count == 0)
             {
-                ShowError("You have not entered any hosts. Provide at least one host for this favorite.", FavoriteHosts);
+                ShowError("尚未输入任何主机。请为此收藏至少提供一个主机。", FavoriteHosts);
                 return;
             }
 
@@ -478,7 +478,7 @@ namespace vmPing.Views
 
             string groupName = (string)group.Name;
             DialogWindow warningWindow = DialogWindow.WarningWindow(
-                message: $"Remove the group {groupName}? Its favorites won't be deleted.",
+                message: $"确定移除分组 {groupName}？其收藏不会被删除。",
                 confirmButtonText: Strings.DialogButton_Remove);
             warningWindow.Owner = this;
             if (warningWindow.ShowDialog() == true)
@@ -527,7 +527,7 @@ namespace vmPing.Views
             }
 
             DialogWindow warningWindow = DialogWindow.WarningWindow(
-                message: "You have unsaved changes. Close without saving?",
+                message: "有未保存的更改。不保存就关闭？",
                 confirmButtonText: "Discard");
             warningWindow.Owner = this;
             if (warningWindow.ShowDialog() != true)
@@ -593,7 +593,7 @@ namespace vmPing.Views
             }
             catch (Exception ex)
             {
-                DialogWindow dialog = DialogWindow.ErrorWindow($"File could not be opened: {ex.Message}");
+                DialogWindow dialog = DialogWindow.ErrorWindow($"无法打开文件：{ex.Message}");
                 dialog.Owner = this;
                 dialog.ShowDialog();
             }

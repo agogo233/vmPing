@@ -26,7 +26,7 @@ namespace vmPing.Services
         {
             if (new FileInfo(path).Length > MaxSizeInBytes)
             {
-                throw new IOException($"The file is too large. The maximum file size is {MaxSizeInBytes / 1024} KB.");
+                throw new IOException($"文件过大。最大文件大小为 {MaxSizeInBytes / 1024} KB。");
             }
 
             return Parse(File.ReadAllText(path));

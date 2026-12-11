@@ -78,7 +78,7 @@ namespace vmPing.Views
                 // Only 1 file drop is supported.
                 if (paths.Length > 1)
                 {
-                    ShowError("Please drop only one file at a time.");
+                    ShowError("一次只能拖放一个文件。");
                     return;
                 }
 
@@ -86,7 +86,7 @@ namespace vmPing.Views
             }
             catch (Exception ex)
             {
-                ShowError($"File could not be opened: {ex.Message}");
+                ShowError($"无法打开文件：{ex.Message}");
             }
         }
 

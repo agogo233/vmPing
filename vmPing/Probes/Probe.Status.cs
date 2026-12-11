@@ -23,7 +23,7 @@ namespace vmPing.Probes
             // Check if status changed from down to up.
             if (Status == ProbeStatus.Down)
             {
-                OnStatusChange(ProbeStatus.Up, "up");
+                OnStatusChange(ProbeStatus.Up, "在线");
 
                 // Latency tracking starts over after an outage.
                 _isLatencyHigh = false;
@@ -58,12 +58,12 @@ namespace vmPing.Probes
             if (!_isLatencyHigh && isSlow && HighLatencyCount >= ApplicationOptions.HighLatencyAlertTriggerCount)
             {
                 _isLatencyHigh = true;
-                OnStatusChange(ProbeStatus.LatencyHigh, "high latency");
+                OnStatusChange(ProbeStatus.LatencyHigh, "高延迟");
             }
             else if (_isLatencyHigh && HighLatencyCount == 0)
             {
                 _isLatencyHigh = false;
-                OnStatusChange(ProbeStatus.LatencyNormal, "normal latency");
+                OnStatusChange(ProbeStatus.LatencyNormal, "正常延迟");
             }
 
             if (_isLatencyHigh)
@@ -104,7 +104,7 @@ namespace vmPing.Probes
                 IndeterminateCount >= ApplicationOptions.AlertThreshold)
             {
                 Status = ProbeStatus.Down;
-                OnStatusChange(ProbeStatus.Down, "down");
+                OnStatusChange(ProbeStatus.Down, "离线");
             }
         }
     }

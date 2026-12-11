@@ -35,7 +35,7 @@ namespace vmPing.Configuration
             }
             catch (Exception ex)
             {
-                Util.ShowError($"Failed to read configuration file. {ex.Message}");
+                Util.ShowError($"读取配置文件失败。{ex.Message}");
                 return false;
             }
         }
@@ -74,7 +74,7 @@ namespace vmPing.Configuration
 
             catch (Exception ex)
             {
-                Util.ShowError($"Failed to read configuration file. {ex.Message}");
+                Util.ShowError($"读取配置文件失败。{ex.Message}");
             }
 
             return titles;
@@ -141,7 +141,7 @@ namespace vmPing.Configuration
             }
             catch (KeyNotFoundException)
             {
-                Util.ShowError($"The requested favorite was not found: {title}");
+                Util.ShowError($"未找到请求的收藏：{title}");
             }
             catch (Exception ex)
             {
@@ -268,7 +268,7 @@ namespace vmPing.Configuration
                 xd.Load(ConfigFile.FilePath);
 
                 XmlNode root = xd.SelectSingleNode(RootPath)
-                    ?? throw new XmlException("Invalid configuration file.");
+                    ?? throw new XmlException("配置文件无效。");
 
                 // Remove favorite if title already exists.
                 foreach (XmlNode node in xd.SelectNodes($"{FavoritePath}[@{TitleAttribute}={ConfigFile.GetEscapedXpath(title)}]"))

@@ -25,7 +25,7 @@ namespace vmPing.Views
             string newName = GroupName.Text.Trim();
             if (newName.Length == 0)
             {
-                DialogWindow errorWindow = DialogWindow.ErrorWindow("Please enter a name for the group.");
+                DialogWindow errorWindow = DialogWindow.ErrorWindow("请为分组输入名称。");
                 errorWindow.Owner = this;
                 errorWindow.ShowDialog();
                 GroupName.Focus();

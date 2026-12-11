@@ -72,7 +72,7 @@ namespace vmPing.Configuration
             }
             catch (Exception ex)
             {
-                throw new Exception("Error decrypting value: " + ex.Message);
+                throw new Exception("解密值时出错：" + ex.Message);
             }
         }
 
@@ -81,13 +81,13 @@ namespace vmPing.Configuration
             byte[] rawLength = new byte[sizeof(int)];
             if (stream.Read(rawLength, 0, rawLength.Length) != rawLength.Length)
             {
-                throw new SystemException("Stream did not contain properly formatted byte array");
+                throw new SystemException("流中不包含格式正确的字节数组");
             }
 
             byte[] buffer = new byte[BitConverter.ToInt32(rawLength, 0)];
             if (stream.Read(buffer, 0, buffer.Length) != buffer.Length)
             {
-                throw new SystemException("Did not read byte array properly");
+                throw new SystemException("未正确读取字节数组");
             }
 
             return buffer;

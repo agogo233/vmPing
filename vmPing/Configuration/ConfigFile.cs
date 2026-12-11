@@ -148,7 +148,7 @@ namespace vmPing.Configuration
                 // Open XML configuration file and get root <vmping> node.
                 XDocument xd = XDocument.Load(FilePath);
                 XElement root = xd.Element("vmping")
-                    ?? throw new XmlException("Invalid configuration file.");
+                    ?? throw new XmlException("配置文件无效。");
 
                 // Delete old nodes then recreate them with current config.
                 // <colors> is from before saved themes. It's read once when upgrading, then replaced by <themes>.
@@ -178,7 +178,7 @@ namespace vmPing.Configuration
             {
                 XDocument xd = XDocument.Load(FilePath);
                 XElement configuration = xd.Element("vmping")?.Element("configuration")
-                    ?? throw new XmlException("Invalid configuration file.");
+                    ?? throw new XmlException("配置文件无效。");
 
                 if (saveSize)
                 {

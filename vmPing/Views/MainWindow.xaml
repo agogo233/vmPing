@@ -235,7 +235,7 @@
                 </MenuItem>
                 <Separator/>
                 <!-- Menu: Multi-Input -->
-                <MenuItem Name="MultiInputMenu" Header="Multi-input" InputGestureText="F2">
+                <MenuItem Name="MultiInputMenu" Header="多输入" InputGestureText="F2">
                     <MenuItem.Icon>
                         <Image Source="{DynamicResource icon.input-addresses}" VerticalAlignment="Center" Width="16" Height="16"/>
                     </MenuItem.Icon>
@@ -520,15 +520,15 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0" Orientation="Horizontal">
-                                                <TextBlock Text="Sent: " Opacity="0.8"/>
+                                                <TextBlock Text="已发送：" Opacity="0.8"/>
                                                 <TextBlock Text="{Binding Statistics.Sent, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                                <TextBlock Text="Received: " Opacity="0.8"/>
+                                                <TextBlock Text="已接收：" Opacity="0.8"/>
                                                 <TextBlock Text="{Binding Statistics.Received, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="4" Orientation="Horizontal">
-                                                <TextBlock Text="Lost: " Opacity="0.8"/>
+                                                <TextBlock Text="丢失：" Opacity="0.8"/>
                                                 <TextBlock Text="{Binding Statistics.Lost, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, NotifyOnTargetUpdated=True}"/>
                                             </StackPanel>
                                         </Grid>

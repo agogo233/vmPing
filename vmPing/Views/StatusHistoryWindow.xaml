@@ -38,7 +38,7 @@
             <DataGrid.Columns>
 
                 <!-- Timestamp and status glyph -->
-                <DataGridTextColumn Binding="{Binding Timestamp}" Header="Timestamp" MinWidth="90">
+                <DataGridTextColumn Binding="{Binding Timestamp}" Header="时间戳" MinWidth="90">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource {x:Type DataGridCell}}">
                             <Setter Property="FontWeight" Value="Regular"/>
@@ -73,7 +73,7 @@
                 </DataGridTextColumn>
 
                 <!-- Address -->
-                <DataGridTextColumn Binding="{Binding Hostname}" Header="Address" MinWidth="90">
+                <DataGridTextColumn Binding="{Binding Hostname}" Header="地址" MinWidth="90">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="{x:Type TextBlock}">
                             <Setter Property="Padding" Value="5,2,25,2"/>
@@ -83,7 +83,7 @@
                 </DataGridTextColumn>
 
                 <!-- Alias -->
-                <DataGridTextColumn Binding="{Binding Alias}" Header="Alias" MinWidth="50">
+                <DataGridTextColumn Binding="{Binding Alias}" Header="别名" MinWidth="50">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="{x:Type TextBlock}">
                             <Setter Property="Padding" Value="5,2,25,2"/>
@@ -93,7 +93,7 @@
                 </DataGridTextColumn>
 
                 <!-- Status -->
-                <DataGridTemplateColumn Header="Status" Width="*" SortMemberPath="StatusAsString">
+                <DataGridTemplateColumn Header="状态" Width="*" SortMemberPath="StatusAsString">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Border Style="{StaticResource StatusTagStyle}" Margin="5,2">
@@ -115,7 +115,7 @@
             <DockPanel DockPanel.Dock="Left" Margin="12,6,6,9">
                 <!-- Filter -->
                 <StackPanel DockPanel.Dock="Left">
-                    <TextBlock Text="Filter" Foreground="{DynamicResource Theme.Text.Secondary}" Margin="0,0,0,2"/>
+                    <TextBlock Text="筛选" Foreground="{DynamicResource Theme.Text.Secondary}" Margin="0,0,0,2"/>
                     <!-- Filter -->
                     <Grid>
                         <!-- Textbox -->
@@ -154,23 +154,23 @@
                 </StackPanel>
                 <!-- Filter checkbox options -->
                 <StackPanel Margin="15,0,0,0">
-                    <TextBlock Text="Include" Foreground="{DynamicResource Theme.Text.Secondary}" Margin="0,0,0,2"/>
+                    <TextBlock Text="包括" Foreground="{DynamicResource Theme.Text.Secondary}" Margin="0,0,0,2"/>
                     <StackPanel Orientation="Horizontal">
                         <Grid Width="90">
                             <CheckBox x:Name="FilterUp"
-                                      Content="Up"
+                                      Content="在线"
                                       IsChecked="True"
                                       Click="Filter_Click"/>
                         </Grid>
                         <Grid Width="90">
                             <CheckBox x:Name="FilterStart"
-                                      Content="Start"
+                                      Content="启动"
                                       IsChecked="True"
                                       Click="Filter_Click"/>
                         </Grid>
                         <Grid>
                             <CheckBox x:Name="FilterLatency"
-                                      Content="Latency"
+                                      Content="延迟"
                                       IsChecked="True"
                                       Click="Filter_Click"/>
                         </Grid>
@@ -178,12 +178,12 @@
                     <StackPanel Orientation="Horizontal">
                         <Grid Width="90">
                             <CheckBox x:Name="FilterDown"
-                                      Content="Down"
+                                      Content="离线"
                                       IsChecked="True"
                                       Click="Filter_Click"/>
                         </Grid>
                         <CheckBox x:Name="FilterStop"
-                                  Content="Stop"
+                                  Content="停止"
                                   IsChecked="True"
                                   Click="Filter_Click"/>
                     </StackPanel>
@@ -192,7 +192,7 @@
                 <StackPanel DockPanel.Dock="Left" Margin="25,0,0,0" HorizontalAlignment="Left">
                     <TextBlock Margin="0,0,0,2"/>
                     <Button Style="{StaticResource ButtonStyle}"
-                            Content="Export"
+                            Content="导出"
                             Click="Export_Click"
                             Width="100"/>
                 </StackPanel>

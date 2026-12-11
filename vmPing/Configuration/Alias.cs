@@ -83,7 +83,7 @@ namespace vmPing.Configuration
                 xd.Load(ConfigFile.FilePath);
 
                 XmlNode root = xd.SelectSingleNode(RootPath)
-                    ?? throw new XmlException("Invalid configuration file.");
+                    ?? throw new XmlException("配置文件无效。");
 
                 // Remove alias if it already exists.
                 foreach (XmlNode node in xd.SelectNodes($"{AliasPath}[@{HostAttribute}={ConfigFile.GetEscapedXpath(hostname)}]"))

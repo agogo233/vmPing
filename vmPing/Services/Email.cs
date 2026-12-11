@@ -17,7 +17,7 @@ namespace vmPing.Services
                     string affectedShortName = string.IsNullOrWhiteSpace(alias) ? hostname : alias;
                     string affectedLongName = string.IsNullOrWhiteSpace(alias) ? hostname : $"{alias} ({hostname})";
 
-                    message.Subject = $"Notice: {affectedShortName} {Strings.Email_Verb} {status}";
+                    message.Subject = $"通知：{affectedShortName} {Strings.Email_Verb} {status}";
                     message.Body = $"{affectedLongName} {Strings.Email_Verb} {status}.{Environment.NewLine}" +
                         $"{DateTime.Now.ToLongDateString()} {DateTime.Now.ToLongTimeString()}";
                     message.From = new MailAddress(ApplicationOptions.EmailFromAddress, "vmPing");
@@ -60,8 +60,8 @@ namespace vmPing.Services
         {
             using (MailMessage message = new MailMessage())
             {
-                message.Subject = "[vmPing] Test email notification";
-                message.Body = $"This is a test email sent by vmPing on {DateTime.Now:F}";
+                message.Subject = "[vmPing] 测试邮件通知";
+                message.Body = $"这是 vmPing 于 {DateTime.Now:F} 发送的测试邮件";
                 message.From = new MailAddress(fromAddress, "vmPing");
                 message.To.Add(recipientAddress.Replace(";", ","));
 

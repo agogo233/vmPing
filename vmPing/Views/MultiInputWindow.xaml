@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Input addresses"
+        Title="输入地址"
         UseLayoutRounding="True"
         Height="450" MinHeight="250"
         Width="350" MinWidth="280"
@@ -24,17 +24,17 @@
         <DockPanel LastChildFill="False">
             <Image DockPanel.Dock="Left" Source="{DynamicResource icon.input-addresses}" VerticalAlignment="Center" Width="20" Height="20" Margin="0,0,8,0"/>
             <TextBlock DockPanel.Dock="Left"
-                       Text="Enter addresses to ping"
+                       Text="输入要 Ping 的地址"
                        Style="{StaticResource OptionHeaderTextStyle}"/>
             <Label DockPanel.Dock="Left" Style="{StaticResource LabelToolTip}" Tag="Entering addresses" MaxWidth="250">
                 <TextBlock>
-                    Enter one address per line, or separate them with commas. To label a host, add # and a name after it.
+                    每行输入一个地址，或用逗号分隔。要标记主机，在主机后添加 # 和名称。
                     <LineBreak/>
                     <LineBreak/>
-                    Have a text file of hosts? Drag and drop it here.
+                    有主机文本文件？拖放到这里。
                     <LineBreak/>
                     <LineBreak/>
-                    Press Ctrl+Enter to start pinging.
+                    按 Ctrl+Enter 开始 Ping。
                 </TextBlock>
             </Label>
         </DockPanel>
@@ -56,12 +56,12 @@
         <!-- Buttons section -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,9,0,0">
             <Button Style="{StaticResource ButtonStyle}"
-                    Content="OK"
+                    Content="确定"
                     Width="85"
                     IsDefault="True"
                     Click="OK_Click"/>
             <Button Style="{StaticResource ButtonStyle}"
-                    Content="Cancel"
+                    Content="取消"
                     Width="85"
                     Margin="9,0,0,0"
                     IsCancel="True"/>

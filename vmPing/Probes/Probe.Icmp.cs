@@ -82,7 +82,7 @@ namespace vmPing.Probes
                         if (Status != ProbeStatus.Down)
                         {
                             Status = ProbeStatus.Down;
-                            OnStatusChange(ProbeStatus.Down, "error");
+                            OnStatusChange(ProbeStatus.Down, "错误");
                         }
 
                         // Update output.
@@ -139,23 +139,23 @@ namespace vmPing.Probes
                 switch (pingReply.Status)
                 {
                     case IPStatus.Success:
-                        sb.Append("Reply from ");
+                        sb.Append("来自 ");
                         sb.Append(pingReply.Address.ToString());
                         sb.Append(pingReply.RoundtripTime < 1
                             ? "  [<1ms]"
                             : $"  [{pingReply.RoundtripTime} ms]");
                         break;
                     case IPStatus.DestinationHostUnreachable:
-                        sb.Append("Reply  [Host unreachable]");
+                        sb.Append("回复  [主机不可达]");
                         break;
                     case IPStatus.DestinationNetworkUnreachable:
-                        sb.Append("Reply  [Network unreachable]");
+                        sb.Append("回复  [网络不可达]");
                         break;
                     case IPStatus.DestinationUnreachable:
-                        sb.Append("Reply  [Unreachable]");
+                        sb.Append("回复  [不可达]");
                         break;
                     case IPStatus.TimedOut:
-                        sb.Append("Request timed out.");
+                        sb.Append("请求超时。");
                         break;
                     default:
                         sb.Append(pingReply.Status.ToString());
@@ -165,7 +165,7 @@ namespace vmPing.Probes
             else
             {
                 sb.Append(ex.InnerException is SocketException
-                    ? "Unable to resolve hostname."
+                    ? "无法解析主机名。"
                     : ex.Message);
             }
 
