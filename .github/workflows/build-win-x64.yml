@@ -22,7 +22,7 @@ jobs:
         run: >
           msbuild vmPing.sln /m
           /p:Configuration=Release
-          /p:Platform=AnyCPU
+          "/p:Platform=Any CPU"
           /p:PlatformTarget=x64
           /p:Prefer32Bit=false
           "/p:OutDir=${{ github.workspace }}/staging/"
